@@ -1,0 +1,62 @@
+@import './tokens.css';
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-family: 'Hiragino Kaku Gothic ProN', 'Yu Gothic', sans-serif;
+}
+
+#root {
+  min-height: 100vh;
+}
+
+.screen {
+  display: grid;
+  place-items: center;
+  gap: 16px;
+  min-height: 100vh;
+  padding: 24px;
+  text-align: center;
+}
+
+.screen h1 {
+  margin: 0;
+  font-size: clamp(32px, 5vw, 48px);
+}
+
+.screen p {
+  margin: 0;
+  font-size: 20px;
+}
+
+.actions {
+  display: grid;
+  gap: 12px;
+  width: min(360px, 100%);
+}
+
+.actions button {
+  width: 100%;
+  border: 2px solid var(--color-border);
+  border-radius: 16px;
+  padding: 14px 18px;
+  background: var(--color-surface);
+  color: var(--color-text);
+  font-size: 24px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.actions button:hover {
+  border-color: var(--color-accent);
+}
+
+.actions button:focus-visible {
+  outline: 3px solid var(--color-accent-strong);
+  outline-offset: 2px;
+}
