@@ -50,4 +50,45 @@ describe('TypingScreen', () => {
 
     expect(screen.getByText(/つぎは N だよ/)).toBeInTheDocument()
   })
+
+  it('handles backspace by removing one accepted key', () => {
+    render(
+      <TypingScreen
+        levelId="words"
+        onExit={vi.fn()}
+        onComplete={vi.fn()}
+        reducedMotion={true}
+        questions={singleQuestion}
+      />,
+    )
+
+    const stage = screen.getByTestId('typing-stage')
+    fireEvent.keyDown(stage, { key: 'n' })
+    fireEvent.keyDown(stage, { key: 'e' })
+    expect(screen.getByText(/つぎは K だよ/)).toBeInTheDocument()
+
+    fireEvent.keyDown(stage, { key: 'Backspace' })
+    expect(screen.getByText(/つぎは E だよ/)).toBeInTheDocument()
+    expect(screen.getByText('まちがい 0')).toBeInTheDocument()
+  })
+
+  it('shows typed and remaining characters separately', () => {
+    render(
+      <TypingScreen
+        levelId="words"
+        onExit={vi.fn()}
+        onComplete={vi.fn()}
+        reducedMotion={true}
+        questions={singleQuestion}
+      />,
+    )
+
+    const stage = screen.getByTestId('typing-stage')
+
+    fireEvent.keyDown(stage, { key: 'n' })
+    fireEvent.keyDown(stage, { key: 'e' })
+
+    expect(screen.getByTestId('typed-part')).toHaveTextContent('ne')
+    expect(screen.getByTestId('remaining-part')).toHaveTextContent('ko')
+  })
 })

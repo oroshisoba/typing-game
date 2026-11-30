@@ -150,3 +150,38 @@
   - `npm run test -- src/data/questions.test.ts src/App.phrases.test.tsx`：失敗（RED）→ 実装後成功（GREEN）
   - `npm run test && npm run lint && npm run build && npm run test:e2e`：成功
 - 新人に伝えたい学び：仕様変更時は「コード修正→テスト成功」だけでなく、仕様ドキュメント側の表現（レベル数、画面遷移、受入条件）を同時更新しないと教材として破綻する。
+
+### 2026-11-30 / 追加要望 / Backspace での1文字削除対応
+- 日付・B課題・目的：2026-11-30。タイピングミス時に Backspace で入力を戻せるようにし、実装と仕様書の整合を取る。
+- 実際に与えた指示の要旨（必要な仕様・制約・受入条件）：「Backspaceで削除できるようにして。docs も含めて全体の整合性が取れるように注意して」。
+- AI が提案した方針（観察できた範囲）：Backspace を採点キーではなく編集キーとして扱い、`prefix` を1文字戻す純粋関数を `session.ts` に追加。UI 側は `TypingScreen` の keydown で Backspace を分岐処理。
+- 変更したファイル・関数、関連コミット（存在する場合のみ）：`src/features/typing/session.ts`（`removeLastAcceptedKey` 追加）、`src/features/typing/TypingScreen.tsx`、`src/features/typing/session.test.ts`、`src/features/typing/TypingScreen.test.tsx`、`docs/05-typing-engine.md`。
+- 人間が確認したこと、採用・修正・却下した理由：初回テストで `currentQuestionIndex` を誤って0のままにしていたため失敗。テスト側の前提を実際の問題位置へ合わせて修正し、意図した挙動を固定。
+- 実行したコマンドと結果、失敗・未実行・残課題：
+  - `npm run test -- src/features/typing/session.test.ts src/features/typing/TypingScreen.test.tsx`：失敗（RED）→ 実装後成功（GREEN）
+  - `npm run test`：成功
+  - `npm run lint && npm run build`：成功
+- 新人に伝えたい学び：入力仕様変更は「UIイベントの分岐」だけでなく「状態遷移を純粋関数で定義」しておくと、テストで原因を切り分けやすい。
+
+### 2026-11-30 / 追加要望 / 入力状態表示（入力済み/未入力）
+- 日付・B課題・目的：2026-11-30。どの文字まで入力したかを画面上で分かるようにする。
+- 実際に与えた指示の要旨（必要な仕様・制約・受入条件）：「文字入力の状態表示で、どの文字まで打ったかを分かるようにしてほしい」。
+- AI が提案した方針（観察できた範囲）：`TypingView` に `prefix` を渡し、`guide` を「入力済み」と「未入力」に分割表示。入力済み側を強調色で見分けやすくする。
+- 変更したファイル・関数、関連コミット（存在する場合のみ）：`src/features/typing/TypingView.tsx`、`src/features/typing/TypingScreen.tsx`、`src/features/typing/TypingScreen.test.tsx`、`src/styles/global.css`。
+- 人間が確認したこと、採用・修正・却下した理由：先に追加したテストが `typed-part` 未表示で失敗することを確認し、最小実装で通過させた。動作確認を優先し、演出の追加は行わなかった。
+- 実行したコマンドと結果、失敗・未実行・残課題：
+  - `npm run test -- src/features/typing/TypingScreen.test.tsx`：失敗（RED）→ 実装後成功（GREEN）
+  - `npm run test`：成功
+  - `npm run lint && npm run build`：成功
+- 新人に伝えたい学び：状態表示の改善は UI 文言だけでなく、テストで「どの要素が状態を担うか」を固定すると回帰しにくい。
+
+### 2026-11-30 / 追加要望 / si/shi・tu/tsu・ti/chi の両対応
+- 日付・B課題・目的：2026-11-30。ローマ字入力で `si/shi` `tu/tsu` `ti/chi` をどちらも正解扱いにする。
+- 実際に与えた指示の要旨（必要な仕様・制約・受入条件）：「si/shi, tu/tsu, ti/chi みたいなものはどちらも正解にすべきだと思う。対応できる？」。
+- AI が提案した方針（観察できた範囲）：`wanakana` の標準ローマ字を基準にし、置換ペア（`shi↔si`, `chi↔ti`, `tsu↔tu`）で候補を自動展開して受理候補へ追加。
+- 変更したファイル・関数、関連コミット（存在する場合のみ）：`src/data/questions.ts`（`buildRomajiVariants` 追加）、`src/data/questions.test.ts`、`docs/05-typing-engine.md`。
+- 人間が確認したこと、採用・修正・却下した理由：先に追加したテストで `susi` が欠ける失敗を確認後、最小の展開ロジックで通過させた。辞書側で候補を増やす方式を採用し、判定エンジン本体は変更しなかった。
+- 実行したコマンドと結果、失敗・未実行・残課題：
+  - `npm run test -- src/data/questions.test.ts`：失敗（RED）→ 実装後成功（GREEN）
+  - `npm run test -- src/data/questions.test.ts src/features/typing/engine.test.ts`：成功
+- 新人に伝えたい学び：仕様の許容幅を広げるときは、判定ロジックを複雑化する前に「問題データの正解候補」を増やす設計も有効。

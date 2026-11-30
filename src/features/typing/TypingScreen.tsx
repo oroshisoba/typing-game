@@ -2,7 +2,14 @@ import { useEffect, useMemo, useRef, useState, type KeyboardEvent } from 'react'
 
 import { getQuestionsByLevel } from '../../data/questions'
 import { judgeKey } from './engine'
-import { finalizeSession, pauseSession, resumeSession, createSession, applyJudgedKey } from './session'
+import {
+  finalizeSession,
+  pauseSession,
+  resumeSession,
+  createSession,
+  applyJudgedKey,
+  removeLastAcceptedKey,
+} from './session'
 import { TypingView } from './TypingView'
 import type {
   LevelId,
@@ -89,6 +96,11 @@ export function TypingScreen({
       )
       return
     }
+    if (event.key === 'Backspace') {
+      event.preventDefault()
+      setSession((prev) => removeLastAcceptedKey(prev))
+      return
+    }
     if (session.status !== 'playing' || !shouldHandleKey(event)) {
       return
     }
@@ -110,6 +122,7 @@ export function TypingScreen({
       <TypingView
         label={currentQuestion.label}
         guide={guideCandidate}
+        prefix={session.prefix}
         nextKey={nextKey ?? null}
         isCompleted={session.status === 'finished'}
         wrongKeys={session.wrongKeys}

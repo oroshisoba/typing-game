@@ -130,3 +130,34 @@ B6 でゲームの暫定 MVP、B8 で新人向け教材の完成候補。B7 の 
   - `npm run test:e2e`：成功
 - 設計判断・残課題：`docs/13` を実在ファイル参照で更新し、検証コマンドを README に明記。学習導線を実装状態に一致させた。
 - 13/14 の更新箇所：`docs/13-code-reading-guide.md` を全面更新、`docs/14-ai-development-log.md` に B4〜B8 実績を追記
+
+### 追加要望（完了）/ Backspace 編集対応
+- ID / 状態：追加要望 / 完了
+- 関連要件 / 実装ファイル：`src/features/typing/TypingScreen.tsx`、`src/features/typing/session.ts`、`src/features/typing/session.test.ts`、`src/features/typing/TypingScreen.test.tsx`、`docs/05-typing-engine.md`
+- 実行コマンドと結果：
+  - `npm run test -- src/features/typing/session.test.ts src/features/typing/TypingScreen.test.tsx`：失敗（RED）→ 実装後成功（GREEN）
+  - `npm run test`：成功
+  - `npm run lint`：成功
+  - `npm run build`：成功
+- 設計判断・残課題：Backspace は「採点対象外の編集キー」とし、`prefix` を1文字戻す。正答数・誤答数は変更しない。
+- 13/14 の更新箇所：`docs/05-typing-engine.md` と `docs/14-ai-development-log.md` を更新
+
+### 追加要望（完了）/ 入力状態表示（入力済み/未入力）
+- ID / 状態：追加要望 / 完了
+- 関連要件 / 実装ファイル：`src/features/typing/TypingView.tsx`、`src/features/typing/TypingScreen.tsx`、`src/features/typing/TypingScreen.test.tsx`、`src/styles/global.css`
+- 実行コマンドと結果：
+  - `npm run test -- src/features/typing/TypingScreen.test.tsx`：失敗（RED）→ 実装後成功（GREEN）
+  - `npm run test`：成功
+  - `npm run lint`：成功
+  - `npm run build`：成功
+- 設計判断・残課題：`guide` を `prefix` で分割し、入力済みと未入力を同時表示。入力済みを強調色+太字で可視化。
+- 13/14 の更新箇所：`docs/13-code-reading-guide.md` と `docs/14-ai-development-log.md` を更新
+
+### 追加要望（完了）/ si/shi・tu/tsu・ti/chi の両対応
+- ID / 状態：追加要望 / 完了
+- 関連要件 / 実装ファイル：`src/data/questions.ts`、`src/data/questions.test.ts`、`docs/05-typing-engine.md`
+- 実行コマンドと結果：
+  - `npm run test -- src/data/questions.test.ts`：失敗（RED）→ 実装後成功（GREEN）
+  - `npm run test -- src/data/questions.test.ts src/features/typing/engine.test.ts`：成功
+- 設計判断・残課題：`wanakana` 標準ローマ字を基準にしつつ、`shi/si`・`chi/ti`・`tsu/tu` の相互置換候補を自動生成して同時受理。
+- 13/14 の更新箇所：`docs/05-typing-engine.md` と `docs/14-ai-development-log.md` を更新

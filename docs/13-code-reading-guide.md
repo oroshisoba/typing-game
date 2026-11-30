@@ -44,6 +44,7 @@
 - 確認:
   - `createSession` → `applyJudgedKey` → `finalizeSession`
   - `pauseSession` / `resumeSession`
+  - `removeLastAcceptedKey`（Backspace で1文字戻す、採点は増やさない）
   - `computeAccuracy` の丸めと分母0処理
 
 ## L5: 入力UIとイベント処理
@@ -53,6 +54,8 @@
   - `src/features/typing/TypingScreen.test.tsx`
 - 確認:
   - `keydown` の受理条件（IME/repeat/修飾キー除外）
+  - Backspace の編集挙動（入力済みを1文字戻す）
+  - 入力状態表示（入力済み/未入力の分割表示）
   - Escape と「やすむ/つづける」
   - 次キー表示と完了時通知
 

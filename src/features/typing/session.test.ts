@@ -1,6 +1,11 @@
 import { describe, expect, it } from 'vitest'
 
-import { createSession, applyJudgedKey, computeAccuracy } from './session'
+import {
+  createSession,
+  applyJudgedKey,
+  computeAccuracy,
+  removeLastAcceptedKey,
+} from './session'
 import type { JudgeResult, Question } from './types'
 
 const questions: Question[] = [
@@ -27,6 +32,32 @@ describe('session transitions', () => {
     expect(state.status).toBe('finished')
     expect(state.completedQuestions).toBe(5)
     expect(state.finishCount).toBe(1)
+  })
+
+  it('removes one accepted key by backspace without changing counts', () => {
+    const state = {
+      ...createSession('words', questions),
+      currentQuestionIndex: 4,
+      prefix: 'rin',
+      remainingCandidates: ['ringo', 'rinngo'] as const,
+      correctKeys: 3,
+      wrongKeys: 2,
+    }
+
+    const next = removeLastAcceptedKey(state)
+
+    expect(next.prefix).toBe('ri')
+    expect(next.remainingCandidates).toEqual(['ringo', 'rinngo'])
+    expect(next.correctKeys).toBe(3)
+    expect(next.wrongKeys).toBe(2)
+  })
+
+  it('keeps state unchanged when backspace is pressed at empty prefix', () => {
+    const state = createSession('words', questions)
+
+    const next = removeLastAcceptedKey(state)
+
+    expect(next).toBe(state)
   })
 })
 

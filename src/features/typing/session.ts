@@ -88,6 +88,27 @@ export function applyJudgedKey(
   }
 }
 
+export function removeLastAcceptedKey(state: SessionState): SessionState {
+  if (state.status !== 'playing' || state.prefix.length === 0) {
+    return state
+  }
+
+  const nextPrefix = state.prefix.slice(0, -1)
+  const currentQuestion = state.questions[state.currentQuestionIndex]
+  const remainingCandidates =
+    nextPrefix.length === 0
+      ? currentQuestion.accepted
+      : currentQuestion.accepted.filter((candidate) =>
+          candidate.startsWith(nextPrefix),
+        )
+
+  return {
+    ...state,
+    prefix: nextPrefix,
+    remainingCandidates,
+  }
+}
+
 export function finalizeSession(state: SessionState): SessionResult {
   return {
     sessionId: state.sessionId,

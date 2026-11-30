@@ -26,4 +26,17 @@ describe('questions data', () => {
     expect(medium.every((question) => question.difficulty === 'medium')).toBe(true)
     expect(long.every((question) => question.difficulty === 'long')).toBe(true)
   })
+
+  it('accepts both romanization styles for shi/chi/tsu patterns', () => {
+    const sushi = QUESTIONS.find((question) => question.label === 'すし')
+    const tsukue = QUESTIONS.find((question) => question.label === 'つくえ')
+    const hankachi = QUESTIONS.find((question) => question.label === 'ハンカチ')
+
+    expect(sushi?.accepted).toContain('sushi')
+    expect(sushi?.accepted).toContain('susi')
+    expect(tsukue?.accepted).toContain('tsukue')
+    expect(tsukue?.accepted).toContain('tukue')
+    expect(hankachi?.accepted).toContain('hankachi')
+    expect(hankachi?.accepted).toContain('hankati')
+  })
 })

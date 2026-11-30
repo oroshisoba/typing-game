@@ -7,9 +7,56 @@ import type {
   Question,
 } from '../features/typing/types'
 
+const ROMAJI_VARIANTS = [
+  ['shi', 'si'],
+  ['chi', 'ti'],
+  ['tsu', 'tu'],
+] as const
+
+function replaceOneOccurrenceAt(text: string, from: string, to: string): string[] {
+  const results: string[] = []
+  let startIndex = text.indexOf(from)
+  while (startIndex >= 0) {
+    results.push(
+      `${text.slice(0, startIndex)}${to}${text.slice(startIndex + from.length)}`,
+    )
+    startIndex = text.indexOf(from, startIndex + 1)
+  }
+  return results
+}
+
+function buildRomajiVariants(base: string): readonly string[] {
+  const seen = new Set<string>([base])
+  const queue = [base]
+
+  while (queue.length > 0) {
+    const current = queue.shift()
+    if (!current) {
+      continue
+    }
+
+    for (const [left, right] of ROMAJI_VARIANTS) {
+      for (const [from, to] of [
+        [left, right],
+        [right, left],
+      ] as const) {
+        for (const replaced of replaceOneOccurrenceAt(current, from, to)) {
+          if (seen.has(replaced)) {
+            continue
+          }
+          seen.add(replaced)
+          queue.push(replaced)
+        }
+      }
+    }
+  }
+
+  return [...seen]
+}
+
 function toAcceptedRomaji(text: string): readonly string[] {
   const normalized = toRomaji(text, { upcaseKatakana: false }).replace(/[^a-z]/g, '')
-  return [normalized]
+  return buildRomajiVariants(normalized)
 }
 
 function buildKanaQuestions(

@@ -34,6 +34,33 @@ body {
   font-size: 20px;
 }
 
+.typing-prompt {
+  display: grid;
+  gap: 4px;
+}
+
+.typing-label {
+  font-size: clamp(42px, 7vw, 72px);
+  font-weight: 700;
+  line-height: 1.15;
+}
+
+.typing-guide {
+  font-size: clamp(40px, 6.5vw, 64px);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  line-height: 1.1;
+}
+
+.typed-part {
+  color: var(--color-accent-strong);
+  font-weight: 700;
+}
+
+.remaining-part {
+  color: var(--color-text);
+}
+
 .actions {
   display: grid;
   gap: 12px;
