@@ -14,15 +14,18 @@ export function SettingsScreen({
   return (
     <main className="screen">
       <h1>せってい</h1>
-      <button type="button" onClick={onToggleReducedMotion}>
-        うごきを へらす: {reducedMotion ? 'ON' : 'OFF'}
-      </button>
-      <button type="button" onClick={onClearHistory}>
-        きろくを けす
-      </button>
-      <button type="button" onClick={onBack}>
-        ほーむ
-      </button>
+      <p>つかいやすく かえられるよ</p>
+      <div className="actions" data-testid="settings-actions">
+        <button type="button" onClick={onToggleReducedMotion}>
+          うごきを へらす: {reducedMotion ? 'ON' : 'OFF'}
+        </button>
+        <button type="button" onClick={onClearHistory}>
+          きろくを けす
+        </button>
+        <button type="button" onClick={onBack}>
+          ほーむ
+        </button>
+      </div>
     </main>
   )
 }

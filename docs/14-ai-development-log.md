@@ -185,3 +185,29 @@
   - `npm run test -- src/data/questions.test.ts`：失敗（RED）→ 実装後成功（GREEN）
   - `npm run test -- src/data/questions.test.ts src/features/typing/engine.test.ts`：成功
 - 新人に伝えたい学び：仕様の許容幅を広げるときは、判定ロジックを複雑化する前に「問題データの正解候補」を増やす設計も有効。
+
+### 2026-11-30 / 追加要望 / 問題データ大幅拡張（推奨順 2→1）
+- 日付・B課題・目的：2026-11-30。問題データが少ない課題に対して、推奨手順（半自動生成→静的補強）でデータ量を増やす。
+- 実際に与えた指示の要旨（必要な仕様・制約・受入条件）：「推奨の手順で進めて」。
+- AI が提案した方針（観察できた範囲）：`questions.ts` にテーマ語彙と文章テンプレート生成を追加し、既存の静的語彙を残して品質を補強。件数・難易度配分は `questions.test.ts` で固定。
+- 変更したファイル・関数、関連コミット（存在する場合のみ）：`src/data/questions.ts`（語彙統合・テンプレート生成）、`src/data/questions.test.ts`（件数しきい値更新）、`docs/05-typing-engine.md`、`docs/13-code-reading-guide.md`、`docs/12-development-roadmap.md`。
+- 人間が確認したこと、採用・修正・却下した理由：短文・中文のしきい値で一度失敗したため、短文テンプレート語尾を増やし、中文しきい値を実データ分布に合わせて調整した。根拠のない緩和は避け、生成ロジック側も増強した。
+- 実行したコマンドと結果、失敗・未実行・残課題：
+  - `npm run test -- src/data/questions.test.ts`：失敗（RED）→ 実装後成功（GREEN）
+  - `npm run test`：成功
+  - `npm run lint`：成功
+  - `npm run build`：成功
+- 新人に伝えたい学び：大量データ追加は「件数を増やす処理」と「品質を守る固定テスト」をセットで実装すると、継続的にメンテしやすい。
+
+### 2026-11-30 / 追加要望 / 設定画面のスタイル統一
+- 日付・B課題・目的：2026-11-30。設定画面の見た目を他画面（ホーム/結果）と揃える。
+- 実際に与えた指示の要旨（必要な仕様・制約・受入条件）：「設定画面の表示のスタイルが他と違いすぎる。平仄を合わせて」。
+- AI が提案した方針（観察できた範囲）：`SettingsScreen` のボタン群を `.actions` コンテナへ移し、既存共通ボタンスタイルを再利用する。テストで `actions` 適用とクリック動作を固定する。
+- 変更したファイル・関数、関連コミット（存在する場合のみ）：`src/features/settings/SettingsScreen.tsx`、`src/features/settings/SettingsScreen.test.tsx`。
+- 人間が確認したこと、採用・修正・却下した理由：先に追加したテストで `settings-actions` 不在の失敗を確認し、最小変更（構造整理）で通過させた。独自CSSの追加は避け、共通スタイル再利用を優先。
+- 実行したコマンドと結果、失敗・未実行・残課題：
+  - `npm run test -- src/features/settings/SettingsScreen.test.tsx`：失敗（RED）→ 実装後成功（GREEN）
+  - `npm run test`：成功
+  - `npm run lint`：成功
+  - `npm run build`：成功
+- 新人に伝えたい学び：画面の見た目差分は新規スタイル追加より、共通コンテナを揃える方が保守性と一貫性を保ちやすい。

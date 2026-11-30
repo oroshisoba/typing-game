@@ -93,7 +93,11 @@ function buildPhraseQuestions(labels: readonly string[]): readonly Question[] {
   }))
 }
 
-const WORD_LABELS = [
+function uniqueLabels(labels: readonly string[]): readonly string[] {
+  return [...new Set(labels)]
+}
+
+const CORE_WORD_LABELS = [
   'ねこ',
   'いぬ',
   'くま',
@@ -154,7 +158,103 @@ const WORD_LABELS = [
   'でんわ',
 ] as const
 
-const PHRASE_LABELS = [
+const GENERATED_WORD_THEME_LABELS = {
+  school: [
+    'きょうしつ',
+    'ろうか',
+    'たいいくかん',
+    'としょしつ',
+    'きゅうしょく',
+    'こくばん',
+    'しゅっせきぼ',
+    'れんらくちょう',
+    'けしごむ',
+    'ものさし',
+    'がようし',
+    'えのぐ',
+    'すいとう',
+    'うわばき',
+    'ぼうえんきょう',
+    'じっけん',
+    'ほけんしつ',
+    'きょうかしょ',
+    'きゅうしょくとうばん',
+    'そうじ',
+  ],
+  life: [
+    'まくら',
+    'ふとん',
+    'でんきゅう',
+    'せんたく',
+    'せんたくもの',
+    'たおる',
+    'かがみ',
+    'くし',
+    'すぷーん',
+    'ふぉーく',
+    'こっぷ',
+    'しょっき',
+    'なべ',
+    'やかん',
+    'おさら',
+    'ちゃわん',
+    'れんじ',
+    'とーすたー',
+    'かいだん',
+    'げんかん',
+  ],
+  nature: [
+    'さくら',
+    'たんぽぽ',
+    'ちゅーりっぷ',
+    'ひまわり',
+    'すずめ',
+    'からす',
+    'ちょうちょ',
+    'かぶとむし',
+    'せみ',
+    'てんとうむし',
+    'にじ',
+    'くも',
+    'あめ',
+    'ゆき',
+    'かぜ',
+    'もり',
+    'うみ',
+    'みずうみ',
+    'いけ',
+    'たき',
+  ],
+  play: [
+    'おにごっこ',
+    'かくれんぼ',
+    'なわとび',
+    'どっじぼーる',
+    'さっかー',
+    'ばすけっと',
+    'きゃっちぼーる',
+    'たっち',
+    'かるた',
+    'すごろく',
+    'ぱずる',
+    'おりがみ',
+    'しゃぼんだま',
+    'つみき',
+    'らじこん',
+    'みずあそび',
+    'すなあそび',
+    'あやとり',
+    'こま',
+    'けんだま',
+  ],
+} as const
+
+const WORD_LABELS = uniqueLabels([
+  ...CORE_WORD_LABELS,
+  ...Object.values(GENERATED_WORD_THEME_LABELS).flat(),
+])
+
+const CORE_PHRASE_LABELS = [
   'おはよう',
   'こんにちは',
   'こんばんは',
@@ -187,6 +287,116 @@ const PHRASE_LABELS = [
   'さいごまでおちついてうてたらばっちり',
   'きょうのれんしゅうのせいかをかぞえてみよう',
 ] as const
+
+const SHORT_PHRASE_HEADS = [
+  'きょう',
+  'いま',
+  'つぎ',
+  'まず',
+  'あとで',
+  'みぎて',
+  'ひだりて',
+  'えがお',
+  'しずかに',
+  'ゆっくり',
+] as const
+
+const SHORT_PHRASE_TAILS = [
+  'いこう',
+  'やろう',
+  'おそう',
+  'みよう',
+  'すすもう',
+  'だいじょうぶ',
+  'れんしゅう',
+  'おちつこう',
+  'ひとやすみ',
+] as const
+
+const MEDIUM_SUBJECTS = [
+  'きょうのぼく',
+  'きょうのわたし',
+  'みんなで',
+  'せんせいと',
+  'ともだちと',
+  'いっしょに',
+] as const
+
+const MEDIUM_ACTIONS = [
+  'たのしくれんしゅうしよう',
+  'ていねいにうってみよう',
+  'こえにだしてよんでみよう',
+  'つぎのもんだいにすすもう',
+  'しんこきゅうしてはじめよう',
+  'いっぽずつすすめよう',
+] as const
+
+const LONG_SUBJECTS = [
+  'きょうのれんしゅうでは',
+  'つぎのもんだいでは',
+  'まちがえてしまっても',
+  'ていねいにうてたときは',
+  'おわりまでがんばれたら',
+] as const
+
+const LONG_PLACES = [
+  'きょうしつで',
+  'おうちで',
+  'としょしつで',
+  'こうえんで',
+  'たいいくかんで',
+] as const
+
+const LONG_ACTIONS = [
+  'おちついてもじをみてうとう',
+  'ひとつずつかくにんしてすすめよう',
+  'つぎのきーをみつけておしていこう',
+  'あわてずにせいかくにうっていこう',
+  'できたところをほめながらすすもう',
+] as const
+
+function buildShortPhrases(): readonly string[] {
+  const generated: string[] = []
+  for (const head of SHORT_PHRASE_HEADS) {
+    for (const tail of SHORT_PHRASE_TAILS) {
+      generated.push(`${head}${tail}`)
+    }
+  }
+  return generated
+}
+
+function buildMediumPhrases(): readonly string[] {
+  const generated: string[] = []
+  for (const subject of MEDIUM_SUBJECTS) {
+    for (const action of MEDIUM_ACTIONS) {
+      generated.push(`${subject}${action}`)
+    }
+  }
+  return generated
+}
+
+function buildLongPhrases(): readonly string[] {
+  const generated: string[] = []
+  for (const subject of LONG_SUBJECTS) {
+    for (const place of LONG_PLACES) {
+      for (const action of LONG_ACTIONS) {
+        generated.push(`${subject}${place}${action}`)
+      }
+    }
+  }
+  return generated
+}
+
+const GENERATED_PHRASE_LABELS = [
+  ...buildShortPhrases(),
+  ...buildMediumPhrases(),
+  ...buildLongPhrases(),
+] as const
+
+const PHRASE_LABELS = uniqueLabels([
+  ...CORE_PHRASE_LABELS,
+  ...GENERATED_PHRASE_LABELS,
+])
 
 export const QUESTIONS: readonly Question[] = [
   { id: 'keys-f', levelId: 'keys', label: 'F', accepted: ['f'] },

@@ -161,3 +161,25 @@ B6 でゲームの暫定 MVP、B8 で新人向け教材の完成候補。B7 の 
   - `npm run test -- src/data/questions.test.ts src/features/typing/engine.test.ts`：成功
 - 設計判断・残課題：`wanakana` 標準ローマ字を基準にしつつ、`shi/si`・`chi/ti`・`tsu/tu` の相互置換候補を自動生成して同時受理。
 - 13/14 の更新箇所：`docs/05-typing-engine.md` と `docs/14-ai-development-log.md` を更新
+
+### 追加要望（完了）/ 問題データの大幅拡張（半自動生成+静的補強）
+- ID / 状態：追加要望 / 完了
+- 関連要件 / 実装ファイル：`src/data/questions.ts`、`src/data/questions.test.ts`、`docs/05-typing-engine.md`、`docs/13-code-reading-guide.md`、`docs/14-ai-development-log.md`
+- 実行コマンドと結果：
+  - `npm run test -- src/data/questions.test.ts`：失敗（RED）→ 実装後成功（GREEN）
+  - `npm run test`：成功
+  - `npm run lint`：成功
+  - `npm run build`：成功
+- 設計判断・残課題：推奨順（2→1）に従い、テーマ語彙・文章テンプレートの半自動生成で母集団を拡張し、静的語彙で不自然な偏りを補正。
+- 13/14 の更新箇所：`docs/05-typing-engine.md`、`docs/13-code-reading-guide.md`、`docs/14-ai-development-log.md` を更新
+
+### 追加要望（完了）/ 設定画面スタイルの統一
+- ID / 状態：追加要望 / 完了
+- 関連要件 / 実装ファイル：`src/features/settings/SettingsScreen.tsx`、`src/features/settings/SettingsScreen.test.tsx`
+- 実行コマンドと結果：
+  - `npm run test -- src/features/settings/SettingsScreen.test.tsx`：失敗（RED）→ 実装後成功（GREEN）
+  - `npm run test`：成功
+  - `npm run lint`：成功
+  - `npm run build`：成功
+- 設計判断・残課題：他画面と同じ `.actions` レイアウトを適用し、ボタンサイズ・余白・視覚トーンを統一。
+- 13/14 の更新箇所：`docs/14-ai-development-log.md` を更新

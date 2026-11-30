@@ -28,6 +28,7 @@
 - 確認:
   - `LevelId`、`Question`、`SessionState`、`SessionResult`
   - レベル別問題（`keys / vowels / words / phrases`）と `wanakana` によるローマ字生成
+  - テーマ語彙・文章テンプレートの半自動生成と静的語彙の統合
 
 ## L3: ローマ字判定の純粋関数
 - 読むファイル:
